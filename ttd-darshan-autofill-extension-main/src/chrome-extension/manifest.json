@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "TTD Darshan Autofill",
+  "version": "1.0.0",
+  "permissions": ["scripting", "tabs", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://ttdevasthanams.ap.gov.in/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["script.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "options_page": "options.html",
+  "description": "This is the description of your extension",
+  "icons": {
+    "48": "public/48.png"
+  }
+}
