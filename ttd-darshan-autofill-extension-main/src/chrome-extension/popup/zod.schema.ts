@@ -18,19 +18,20 @@ export interface ConvertedData {
 export const defaultValues: FormType = {
   formData: [
     {
-      fname: "",
+      name: "",
       age: "",
       gender: "Male",
-      photoIdType: "Aadhaar Card",
-      idProofNumber: "",
+      idType: "Aadhaar Card",
+      idNumber: "",
     },
   ],
   otherFields: {
-    state: "",
-    city: "",
-    country: "",
-    emailId: "",
-    pincode: "",
+    gothram: "",
+    pilgrimState: "",
+    pilgrimCity: "",
+    pilgrimCountry: "",
+    pilgrimEmail: "",
+    pilgrimPincode: "",
   },
 };
 
@@ -40,7 +41,7 @@ export interface OtherDetailsConverted {
 
 // Zod schemas
 const personSchema = z.object({
-  fname: z
+  name: z
     .string()
     .min(1, { message: "Name is required" })
     .max(80, { message: "Name must be under 80 characters" })
@@ -59,42 +60,46 @@ const personSchema = z.object({
 
   gender: z.enum(["Male", "Female", "Other"]),
 
-  photoIdType: z.string().min(1, { message: "Photo ID Proof is required" }),
+  idType: z.string().min(1, { message: "Photo ID Proof is required" }),
 
-  idProofNumber: z
+  idNumber: z
     .string()
     .min(1, { message: "Photo ID Number is required" })
     .max(12, { message: "Photo ID Number must be at most 12 characters" }),
 });
 
 const otherFieldsSchema = z.object({
-  emailId: z
+  gothram: z
+    .string()
+    .min(1, { message: "Gothram is required" })
+    .max(50, { message: "Invalid Gothram format" }),
+  pilgrimEmail: z
     .string()
     .min(1, { message: "Email is required" })
     .email({ message: "Invalid email format" }),
-  city: z
+  pilgrimCity: z
     .string()
-    .min(1, { message: "City is required" })
-    .max(50, { message: "City must be under 50 characters" }),
-  state: z
+    .min(1, { message: "pilgrimCity is required" })
+    .max(50, { message: "pilgrimCity must be under 50 characters" }),
+  pilgrimState: z
     .string()
-    .min(1, { message: "State is required" })
-    .max(50, { message: "State must be under 50 characters" })
+    .min(1, { message: "pilgrimState is required" })
+    .max(50, { message: "pilgrimState must be under 50 characters" })
     .regex(/^[a-zA-Z ]*$/, {
-      message: "State must contain only letters and spaces",
+      message: "pilgrimState must contain only letters and spaces",
     }),
-  country: z
+  pilgrimCountry: z
     .string()
-    .min(1, { message: "Country is required" })
-    .max(50, { message: "Country must be under 50 characters" })
+    .min(1, { message: "pilgrimCountry is required" })
+    .max(50, { message: "pilgrimCountry must be under 50 characters" })
     .regex(/^[a-zA-Z ]*$/, {
-      message: "Country must contain only letters and spaces",
+      message: "pilgrimCountry must contain only letters and spaces",
     }),
-  pincode: z
+  pilgrimPincode: z
     .string()
-    .min(6, { message: "Pincode must be 6 digits" })
-    .max(6, { message: "Pincode must be 6 digits" })
-    .regex(/^\d{6}$/, { message: "Pincode must be a 6-digit number" }),
+    .min(6, { message: "pilgrimPincode must be 6 digits" })
+    .max(6, { message: "pilgrimPincode must be 6 digits" })
+    .regex(/^\d{6}$/, { message: "pilgrimPincode must be a 6-digit number" }),
 });
 
 export const formSchema = z.object({

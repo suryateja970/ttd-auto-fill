@@ -57,11 +57,11 @@ const DynamicFormReact: React.FC = () => {
 
   const addNewRow = (): void => {
     append({
-      fname: "",
+      name: "",
       age: "",
       gender: "Male",
-      photoIdType: "Aadhaar Card",
-      idProofNumber: "",
+      idType: "Aadhaar Card",
+      idNumber: "",
     });
   };
 
@@ -226,19 +226,19 @@ const DynamicFormReact: React.FC = () => {
                         Name *
                       </label>
                       <Controller
-                        name={`formData.${index}.fname`}
+                        name={`formData.${index}.name`}
                         control={control}
                         render={({ field }) => (
                           <input
                             {...field}
                             type="text"
-                            className={`w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 ${errors.formData?.[index]?.fname ? 'border-red-500' : 'border-gray-300'
+                            className={`w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 ${errors.formData?.[index]?.name ? 'border-red-500' : 'border-gray-300'
                               }`}
                             placeholder="Enter full name"
                           />
                         )}
                       />
-                      {renderErrorMessage(errors.formData?.[index]?.fname)}
+                      {renderErrorMessage(errors.formData?.[index]?.name)}
                     </div>
 
                     <div>
@@ -288,7 +288,7 @@ const DynamicFormReact: React.FC = () => {
                         ID Type *
                       </label>
                       <Controller
-                        name={`formData.${index}.photoIdType`}
+                        name={`formData.${index}.idType`}
                         control={control}
                         render={({ field }) => (
                           <select
@@ -307,20 +307,20 @@ const DynamicFormReact: React.FC = () => {
                         ID Number *
                       </label>
                       <Controller
-                        name={`formData.${index}.idProofNumber`}
+                        name={`formData.${index}.idNumber`}
                         control={control}
                         render={({ field }) => (
                           <input
                             {...field}
                             type="text"
-                            className={`w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 ${errors.formData?.[index]?.idProofNumber ? 'border-red-500' : 'border-gray-300'
+                            className={`w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 ${errors.formData?.[index]?.idNumber ? 'border-red-500' : 'border-gray-300'
                               }`}
                             placeholder="Enter ID number"
                             maxLength={12}
                           />
                         )}
                       />
-                      {renderErrorMessage(errors.formData?.[index]?.idProofNumber)}
+                      {renderErrorMessage(errors.formData?.[index]?.idNumber)}
                     </div>
 
                     <div className="flex items-end">
@@ -349,105 +349,124 @@ const DynamicFormReact: React.FC = () => {
               Other Details
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Gothram *
+                </label>
+                <Controller
+                  name="otherFields.gothram"
+                  control={control}
+                  render={({ field }) => (
+                    <input
+                      {...field}
+                      type="text"
+                      className={`w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 ${errors.otherFields?.gothram ? 'border-red-500' : 'border-gray-300'
+                        }`}
+                      placeholder="Enter gothram"
+                    />
+                  )}
+                />
+                {renderErrorMessage(errors.otherFields?.gothram)}
+              </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Email ID *
                 </label>
                 <Controller
-                  name="otherFields.emailId"
+                  name="otherFields.pilgrimEmail"
                   control={control}
                   render={({ field }) => (
                     <input
                       {...field}
                       type="email"
-                      className={`w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 ${errors.otherFields?.emailId ? 'border-red-500' : 'border-gray-300'
+                      className={`w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 ${errors.otherFields?.pilgrimEmail ? 'border-red-500' : 'border-gray-300'
                         }`}
                       placeholder="Enter email address"
                     />
                   )}
                 />
-                {renderErrorMessage(errors.otherFields?.emailId)}
+                {renderErrorMessage(errors.otherFields?.pilgrimEmail)}
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  State *
+                  pilgrimState *
                 </label>
                 <Controller
-                  name="otherFields.state"
+                  name="otherFields.pilgrimState"
                   control={control}
                   render={({ field }) => (
                     <input
                       {...field}
                       type="text"
-                      className={`w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 ${errors.otherFields?.state ? 'border-red-500' : 'border-gray-300'
+                      className={`w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 ${errors.otherFields?.pilgrimState ? 'border-red-500' : 'border-gray-300'
                         }`}
-                      placeholder="Enter state"
+                      placeholder="Enter pilgrimState"
                     />
                   )}
                 />
-                {renderErrorMessage(errors.otherFields?.state)}
+                {renderErrorMessage(errors.otherFields?.pilgrimState)}
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  City *
+                  pilgrimCity *
                 </label>
                 <Controller
-                  name="otherFields.city"
+                  name="otherFields.pilgrimCity"
                   control={control}
                   render={({ field }) => (
                     <input
                       {...field}
                       type="text"
-                      className={`w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 ${errors.otherFields?.city ? 'border-red-500' : 'border-gray-300'
+                      className={`w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 ${errors.otherFields?.pilgrimCity ? 'border-red-500' : 'border-gray-300'
                         }`}
-                      placeholder="Enter city"
+                      placeholder="Enter pilgrimCity"
                     />
                   )}
                 />
-                {renderErrorMessage(errors.otherFields?.city)}
+                {renderErrorMessage(errors.otherFields?.pilgrimCity)}
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Country *
+                  pilgrimCountry *
                 </label>
                 <Controller
-                  name="otherFields.country"
+                  name="otherFields.pilgrimCountry"
                   control={control}
                   render={({ field }) => (
                     <input
                       {...field}
                       type="text"
-                      className={`w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 ${errors.otherFields?.country ? 'border-red-500' : 'border-gray-300'
+                      className={`w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 ${errors.otherFields?.pilgrimCountry ? 'border-red-500' : 'border-gray-300'
                         }`}
-                      placeholder="Enter country"
+                      placeholder="Enter pilgrimCountry"
                     />
                   )}
                 />
-                {renderErrorMessage(errors.otherFields?.country)}
+                {renderErrorMessage(errors.otherFields?.pilgrimCountry)}
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Pincode *
+                  pilgrimPincode *
                 </label>
                 <Controller
-                  name="otherFields.pincode"
+                  name="otherFields.pilgrimPincode"
                   control={control}
                   render={({ field }) => (
                     <input
                       {...field}
                       type="text"
-                      className={`w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 ${errors.otherFields?.pincode ? 'border-red-500' : 'border-gray-300'
+                      className={`w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 ${errors.otherFields?.pilgrimPincode ? 'border-red-500' : 'border-gray-300'
                         }`}
-                      placeholder="Enter 6-digit pincode"
+                      placeholder="Enter 6-digit pilgrimPincode"
                       maxLength={6}
                     />
                   )}
                 />
-                {renderErrorMessage(errors.otherFields?.pincode)}
+                {renderErrorMessage(errors.otherFields?.pilgrimPincode)}
               </div>
             </div>
           </div>

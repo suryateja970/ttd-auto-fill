@@ -17,7 +17,7 @@ const convertToData = (
 
     return {
       id: crypto.randomUUID(),
-      name: entry.fname || "Unnamed",
+      name: entry.name || "Unnamed",
       fields,
     };
   });
@@ -36,31 +36,32 @@ const convertOtherDetails = (
 };
 
 const baseFields: BaseField[] = [
-  { key: "fname", value: "", fieldType: "text", searchType: "name" },
+  { key: "name", value: "", fieldType: "text", searchType: "name" },
   { key: "age", value: "", fieldType: "text", searchType: "name" },
   { key: "gender", value: "", fieldType: "select", searchType: "name" },
   {
-    key: "photoIdType",
+    key: "idType",
     value: "Aadhaar Card",
     fieldType: "select",
     searchType: "name",
   },
-  { key: "idProofNumber", value: "", fieldType: "text", searchType: "name" },
+  { key: "idNumber", value: "", fieldType: "text", searchType: "name" },
 ];
 
 const otherFieldsBase: BaseField[] = [
-  { key: "state", value: "", fieldType: "text", searchType: "name" },
-  { key: "city", value: "", fieldType: "text", searchType: "name" },
-  { key: "country", value: "", fieldType: "text", searchType: "name" },
-  { key: "emailId", value: "", fieldType: "text", searchType: "name" },
-  { key: "pincode", value: "", fieldType: "text", searchType: "name" },
+  { key: "gothram", value: "", fieldType: "text", searchType: "name" },
+  { key: "pilgrimState", value: "", fieldType: "text", searchType: "name" },
+  { key: "pilgrimCity", value: "", fieldType: "text", searchType: "name" },
+  { key: "pilgrimCountry", value: "", fieldType: "text", searchType: "name" },
+  { key: "pilgrimEmail", value: "", fieldType: "text", searchType: "name" },
+  { key: "pilgrimPincode", value: "", fieldType: "text", searchType: "name" },
 ];``
 
 const executeScript = (formData: any, otherFields: any): void => {
   try {
     console.log('location', window.location);
     
-    // Convert the current form state into the structured data format required for autofilling.
+    // Convert the current form pilgrimState into the structured data format required for autofilling.
     const data: ConvertedData[] = convertToData(baseFields, formData);
     const otherDetailsConverted: OtherDetailsConverted = convertOtherDetails(
       otherFieldsBase,
@@ -103,7 +104,7 @@ const executeScript = (formData: any, otherFields: any): void => {
         setTimeout(() => {
           let optionElement: Node | null = null;
           // The target page uses a specific class for dropdown items, identifiable via XPath.
-          if (input.name === "gender" || input.name === "photoIdType") {
+          if (input.name === "gender" || input.name === "idType") {
             const xpath = `//li[contains(@class, 'floatingDropdown_listItem') and text()="${value}"]`;
             optionElement = document.evaluate(
               xpath,
